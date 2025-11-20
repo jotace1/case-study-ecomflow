@@ -335,35 +335,6 @@ pnpm docker:up        # Start PostgreSQL + Redis
 pnpm docker:down      # Stop containers
 ```
 
-## Trade-offs & Assumptions
-
-### Assumptions
-
-1. Mock services acceptable for demo (no real API calls)
-2. In-memory Mabang state (would be external API in production)
-3. Single-region deployment (no geo-distribution)
-4. No authentication layer (would add API keys in production)
-
-### Trade-offs
-
-1. **Event sourcing overhead**: Adds complexity but provides complete audit trail
-2. **Queue latency**: Async processing adds ~2-3s delay vs synchronous
-3. **Monorepo**: Simpler development but requires build orchestration
-4. **PostgreSQL JSONB**: Flexible schema but less performant than normalized tables
-
-## Next Steps for Production
-
-1. Add comprehensive test suite (unit + integration)
-2. Implement real Fulfil/Mabang API clients
-3. Add authentication & authorization
-4. Set up CI/CD pipeline
-5. Add distributed tracing
-6. Implement circuit breakers
-7. Add dead letter queue handling
-8. Set up alerting rules
-9. Performance testing & optimization
-10. Documentation site (OpenAPI/Swagger)
-
 ## License
 
 MIT
